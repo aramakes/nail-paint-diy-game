@@ -1,0 +1,81 @@
+{
+  "title": "Nail Paint DIY Game",
+  "tools": [
+    "colour_wheel",
+    "spray_paint",
+    "pens",
+    "paint_buckets",
+    "stickers",
+    "glitter",
+    "shape_cut",
+    "hair_dryer",
+    "blend"
+  ],
+  "saveColours": true,
+  "stickers": [
+    "star",
+    "heart",
+    "flower",
+    "rainbow",
+    "moon",
+    "sun",
+    "cloud",
+    "butterfly",
+    "paw",
+    "crown",
+    "cherry",
+    "strawberry",
+    "smile",
+    "lightning",
+    "music",
+    "diamond",
+    "sparkle",
+    "bow",
+    "leaf",
+    "mushroom",
+    "cat",
+    "ladybird",
+    "shell",
+    "rocket"
+  ],
+  "minigame": {
+    "id": "creature_nails",
+    "name": "Creature nails",
+    "subjects": [
+      "animals",
+      "humans",
+      "insects",
+      "mythical"
+    ]
+  },
+  "subjects": [
+    {
+      "id": "animals",
+      "name": "Animals",
+      "kind": "animal",
+      "nailType": "paws",
+      "nailCount": 4
+    },
+    {
+      "id": "humans",
+      "name": "Humans",
+      "kind": "human",
+      "nailType": "nails",
+      "nailCount": 5
+    },
+    {
+      "id": "insects",
+      "name": "Insects",
+      "kind": "insect",
+      "nailType": "whatever",
+      "nailCount": 6
+    },
+    {
+      "id": "mythical",
+      "name": "Mythical creatures",
+      "kind": "mythical",
+      "nailType": "claws",
+      "nailCount": 3
+    }
+  ]
+}

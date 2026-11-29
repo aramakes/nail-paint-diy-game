@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Art sheet (dev only)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fdf6fb; margin: 16px; }
+    .grid { display: flex; flex-wrap: wrap; gap: 10px; }
+    figure { margin: 0; text-align: center; font-size: 12px; }
+    canvas { background: #fff; border-radius: 8px; display: block; }
+    .pink canvas { background: #ff8fc7; }
+  </style>
+</head>
+<body>
+  <h3>Stickers on white</h3>
+  <div id="white" class="grid"></div>
+  <h3>Stickers on pink, small and big</h3>
+  <div id="pink" class="grid pink"></div>
+  <h3>Creatures, bare and painted</h3>
+  <div id="creatures" class="grid"></div>
+  <h3>Nail shapes and marks</h3>
+  <div id="nails" class="grid"></div>
+  <script type="module" src="./art.ts"></script>
+</body>
+</html>

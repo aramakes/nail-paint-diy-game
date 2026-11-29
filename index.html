@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ff8fc7">
+  <title>Nail Paint DIY Game</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <header class="bar">
+    <button id="home" class="title-btn" aria-label="Back to the start">Nail Paint <span>DIY</span></button>
+    <button id="open-gallery" class="chip">Gallery <span id="gallery-count" class="count">0</span></button>
+  </header>
+
+  <main>
+    <!-- 1. pick a creature -->
+    <section id="choose" class="screen">
+      <h1>Who's getting their nails done?</h1>
+      <div id="creatures" class="cards"></div>
+      <p id="problem" class="problem" role="alert"></p>
+    </section>
+
+    <!-- 2. paint -->
+    <section id="play" class="screen" hidden>
+      <div class="play-top">
+        <button id="back" class="link">‹ Pick someone else</button>
+        <h2 id="who"></h2>
+        <div id="progress" class="progress" aria-live="polite"></div>
+        <button id="finish" class="primary" disabled>Finish</button>
+      </div>
+
+      <div class="play-grid">
+        <div class="panel creature-panel">
+          <canvas id="creature" aria-label="Tap a nail to paint it"></canvas>
+          <div id="strip" class="strip" role="group" aria-label="Nails"></div>
+        </div>
+
+        <div class="panel nail-panel">
+          <canvas id="nail" aria-label="The nail you are painting"></canvas>
+          <div class="dry-meter" aria-label="How dry the nail is">
+            <div id="dry-fill"></div>
+            <span id="dry-label"></span>
+          </div>
+          <div class="actions">
+            <button id="undo" class="chip" title="Undo (Ctrl+Z)">↶ Undo</button>
+            <button id="clear" class="chip">Clear nail</button>
+            <button id="copy-all" class="chip">Copy to every nail</button>
+            <button id="next" class="chip">Next nail ›</button>
+          </div>
+        </div>
+
+        <div class="panel tools-panel">
+          <div id="tools" class="tools" role="group" aria-label="Tools"></div>
+          <div id="options" class="options"></div>
+          <p id="status" class="status" aria-live="polite"></p>
+
+          <div class="colour">
+            <canvas id="wheel" width="220" height="220" aria-label="Colour wheel"></canvas>
+            <div class="colour-side">
+              <div id="current" class="current" aria-label="Current colour"></div>
+              <label class="light">
+                <span>Light</span>
+                <input id="lightness" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="Lightness">
+                <span>Dark</span>
+              </label>
+              <button id="save" class="chip">Save colour</button>
+            </div>
+          </div>
+          <div class="swatch-label">Starter colours</div>
+          <div id="starters" class="swatches"></div>
+          <div class="swatch-label">Your colours</div>
+          <div id="saved" class="swatches" aria-label="Saved colours"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. finished -->
+    <section id="done" class="screen" hidden>
+      <h1 id="done-title">All done!</h1>
+      <canvas id="done-creature" aria-label="Your finished design"></canvas>
+      <p id="done-note" class="note"></p>
+      <div class="row">
+        <button id="again" class="primary">Paint someone else</button>
+        <button id="done-gallery" class="chip">See the gallery</button>
+      </div>
+    </section>
+
+    <!-- 4. gallery -->
+    <section id="gallery" class="screen" hidden>
+      <h1>Gallery</h1>
+      <p id="gallery-empty" class="note">Nothing here yet. Finish a design and it appears here.</p>
+      <div id="gallery-grid" class="cards"></div>
+      <button id="gallery-back" class="primary">Paint something</button>
+    </section>
+  </main>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
