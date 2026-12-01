@@ -43,6 +43,29 @@ export function penSegment(
   drawNailOutline(ctx);
 }
 
+/** Star sticker: a five-point star centred on (x, y), kept inside the nail, outline back on top. */
+export function starSticker(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, colour: string): void {
+  ctx.save();
+  nailPath(ctx);
+  ctx.clip();
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 === 0 ? size : size * 0.45;
+    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+    const px = x + Math.cos(a) * r;
+    const py = y + Math.sin(a) * r;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  ctx.fillStyle = colour;
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = '#333';
+  ctx.stroke();
+  ctx.restore();
+  drawNailOutline(ctx);
+}
+
 /** Bucket: fills the whole nail with one colour, then keeps the outline on top. */
 export function bucketFill(ctx: CanvasRenderingContext2D, colour: string): void {
   nailPath(ctx);

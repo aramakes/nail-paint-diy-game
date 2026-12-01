@@ -12,7 +12,11 @@
     <canvas id="nail" width="300" height="360" aria-label="The nail"></canvas>
     <div class="controls">
       <input id="colour" type="color" value="#ff4fa3" aria-label="Colour">
-      <p class="hint">Tap the nail to fill it. Drag on it to paint.</p>
+      <select id="tool" aria-label="Tool">
+        <option value="bucket">Bucket: tap to fill</option>
+        <option value="star">Star sticker: tap to place</option>
+      </select>
+      <p class="hint">Drag on the nail to paint.</p>
     </div>
   </main>
   <script type="module" src="./src/main.ts"></script>
