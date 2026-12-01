@@ -17,6 +17,10 @@ h1 { margin: 0; font-size: 22px; }
 
 .controls { display: flex; gap: 8px; align-items: center; }
 .hint { margin: 0; color: #555; font-size: 14px; }
+.dryer { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.dryer button { min-height: 36px; padding: 6px 12px; border: 1px solid #bbb; background: #fff; font: inherit; user-select: none; }
+.meter { width: 300px; height: 18px; border: 1px solid #bbb; background: #f5f5f5; }
+#fill { height: 100%; width: 0; background: #7ec8e3; }
 
 canvas {
   border: 1px solid #bbb;

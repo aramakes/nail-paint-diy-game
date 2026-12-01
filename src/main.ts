@@ -1,4 +1,4 @@
-// Step 3: pick a colour, tap the nail with the bucket to fill it, or drag on it with the pen.
+// Step 5: the pen, bucket and star tools on the nail, plus a dryer that fills up while held.
 import { bucketFill, drawNailOutline, penSegment, starSticker } from './nail.ts';
 
 const canvas = document.getElementById('nail') as HTMLCanvasElement;
@@ -36,3 +36,39 @@ canvas.addEventListener('pointerup', () => {
   else if (!moved) bucketFill(ctx, colour.value);
   last = null;
 });
+
+// Dryer: hold the button; the meter fills in DRY_MS, then the nail is dry.
+const DRY_MS = 4000;
+const dryer = document.getElementById('dryer') as HTMLButtonElement;
+const fill = document.getElementById('fill') as HTMLDivElement;
+const state = document.getElementById('state') as HTMLParagraphElement;
+let progress = 0;
+let holding = false;
+let lastTime = 0;
+
+function dryFrame(now: number): void {
+  if (!holding) return;
+  progress = Math.min(1, progress + (now - lastTime) / DRY_MS);
+  lastTime = now;
+  fill.style.width = `${progress * 100}%`;
+  if (progress >= 1) {
+    holding = false;
+    state.textContent = 'Dry';
+    return;
+  }
+  requestAnimationFrame(dryFrame);
+}
+
+dryer.addEventListener('pointerdown', () => {
+  if (progress >= 1) return;
+  holding = true;
+  lastTime = performance.now();
+  state.textContent = 'Drying…';
+  requestAnimationFrame(dryFrame);
+});
+const stopDrying = () => {
+  holding = false;
+  if (progress < 1) state.textContent = 'Wet';
+};
+dryer.addEventListener('pointerup', stopDrying);
+dryer.addEventListener('pointerleave', stopDrying);
