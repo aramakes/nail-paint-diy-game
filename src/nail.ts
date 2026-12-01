@@ -22,6 +22,27 @@ export function drawNailOutline(ctx: CanvasRenderingContext2D): void {
   ctx.stroke();
 }
 
+/** Pen: one line segment, kept inside the nail, with the outline drawn back on top. */
+export function penSegment(
+  ctx: CanvasRenderingContext2D,
+  from: [number, number],
+  to: [number, number],
+  colour: string,
+): void {
+  ctx.save();
+  nailPath(ctx);
+  ctx.clip();
+  ctx.beginPath();
+  ctx.moveTo(from[0], from[1]);
+  ctx.lineTo(to[0], to[1]);
+  ctx.lineCap = 'round';
+  ctx.lineWidth = 14;
+  ctx.strokeStyle = colour;
+  ctx.stroke();
+  ctx.restore();
+  drawNailOutline(ctx);
+}
+
 /** Bucket: fills the whole nail with one colour, then keeps the outline on top. */
 export function bucketFill(ctx: CanvasRenderingContext2D, colour: string): void {
   nailPath(ctx);
