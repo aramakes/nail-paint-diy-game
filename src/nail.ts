@@ -21,3 +21,11 @@ export function drawNailOutline(ctx: CanvasRenderingContext2D): void {
   ctx.strokeStyle = '#333';
   ctx.stroke();
 }
+
+/** Bucket: fills the whole nail with one colour, then keeps the outline on top. */
+export function bucketFill(ctx: CanvasRenderingContext2D, colour: string): void {
+  nailPath(ctx);
+  ctx.fillStyle = colour;
+  ctx.fill();
+  drawNailOutline(ctx);
+}
