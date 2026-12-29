@@ -1,0 +1,17 @@
+# Nail Paint DIY Game
+
+> Paint claws, paws and nails on animals, humans, insects and mythical creatures with colours, stickers, glitter and more in this free, ad-free nail art game by ARA Games. No accounts, no downloads — runs in any browser.
+
+## What You Do
+- Pick a creature (animals, humans, insects or mythical creatures), paint every one of its nails, paws or claws with colours, stickers, glitter and more, dry them with the hair dryer, and finish.
+- Runs directly in any modern desktop or mobile browser with no downloads, no accounts, and no ads.
+
+## Safety & Privacy
+- 100% free to play: no ads, no in-app purchases, no user accounts, and no advertising cookies.
+- Uses cookie-free Cloudflare Web Analytics for aggregate traffic and performance metrics (page views, referrers, and Core Web Vitals). The game itself does not store personal information, and Cloudflare Web Analytics is designed to measure aggregate metrics without cookies, browser fingerprinting, or cross-site user profiles.
+- Part of the kid-safe ARA Games collection ("Ara" only).
+
+## Links
+- Play: https://aramakes.github.io/nail-paint-diy-game/
+- ARA Games Hub: https://aramakes.github.io/ara-games/
+- YouTube Channel: https://www.youtube.com/@ARA_Makes
